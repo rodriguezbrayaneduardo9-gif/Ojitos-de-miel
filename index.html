@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Por un amor hermoso</title>
+
+  <style>
+    body {
+      background-color: #f5f5f5;
+      font-family: "Georgia", serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      transition: background-color 1s ease;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .carta {
+      background: white;
+      padding: 30px;
+      max-width: 700px;
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: cartaEntrada 1s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes cartaEntrada {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .reanimar {
+      animation: cartaEntrada 0.8s ease;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      background: #e84393;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: gray;
+    }
+
+    .corazon {
+      position: absolute;
+      animation: flotar 6s linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes flotar {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="carta" id="carta">
+    <h1>Por un amor hermoso</h1>
+
+    <p id="intro">
+      Esta no es solo una carta, es una parte de mi corazón escrita para ti.
+      Cada color representa algo que siento por ti, algo real, algo sincero.
+      Presiona el botón y lee con calma.
+    </p>
+
+    <h2 id="colorTexto">💌</h2>
+    <p id="mensaje"></p>
+
+    <button id="boton" onclick="siguiente()">Leer</button>
+  </div>
+
+  <script>
+    let coloresDisponibles = ["Rojo", "Azul", "Verde", "Amarillo", "Morado", "Rosa"];
+    let corazonActual = "💗";
+
+    const fondo = {
+      Rojo: "#c0392b",
+      Azul: "#2980b9",
+      Verde: "#27ae60",
+      Amarillo: "#f1c40f",
+      Morado: "#8e44ad",
+      Rosa: "#f78fb3"
+    };
+
+    const corazonesColor = {
+      Rojo: "💙",
+      Azul: "💖",
+      Verde: "❤️",
+      Amarillo: "💜",
+      Morado: "💛",
+      Rosa: "💚"
+    };
+
+    const mensajes = {
+      Rojo: `Quiero que sepas que te amo de una manera muy profunda y verdadera.
+No es solo un sentimiento bonito, es una decisión que tomo cada día.
+Elegirte significa apoyarte, cuidarte y quedarme incluso cuando las cosas no son fáciles.
+Contigo aprendí que el amor no es perfecto, pero sí real.
+Eres alguien muy importante para mí y quiero seguir construyendo algo bonito a tu lado.`,
+
+      Azul: `Cuando mi mente se llena de pensamientos o el día se vuelve pesado,
+pensar en ti me calma.
+Tu presencia me da tranquilidad y me hace sentir en paz.
+Gracias por escucharme, por entenderme y por estar ahí incluso en silencio.
+Eres ese lugar al que siempre quiero volver cuando necesito sentirme seguro.`,
+
+      Verde: `Desde que llegaste a mi vida, siento que he crecido mucho como persona.
+Me inspiras a esforzarme más, a creer en mí y a mirar el futuro con esperanza.
+Amarte es aprender contigo, apoyarnos y avanzar juntos.
+Quiero seguir creciendo a tu lado, paso a paso, sin prisa pero con intención.`,
+
+      Amarillo: `Tu sonrisa tiene una forma especial de alegrarme el día.
+Incluso cuando las cosas no van bien, pensar en ti me levanta el ánimo.
+Gracias por tu risa, por tu energía y por llenar mi vida de momentos bonitos.
+Contigo aprendí que la felicidad también está en lo simple.`,
+
+      Morado: `Te admiro más de lo que muchas veces logro decir.
+Admiro tu forma de pensar, tu fuerza y la persona que eres.
+Me siento orgulloso de ti y de todo lo que haces.
+Amarte también es respetarte, valorarte y reconocer todo lo que llevas dentro.`,
+
+      Rosa: `Amarte se siente tranquilo y sincero.
+Contigo puedo ser yo mismo sin miedo ni dudas.
+Eres mi apoyo, mi refugio y alguien muy especial para mí.
+Gracias por quedarte, por compartir tu tiempo y por cuidar este amor conmigo.`
+    };
+
+    function siguiente() {
+      document.getElementById("intro").style.display = "none";
+
+      const carta = document.getElementById("carta");
+      carta.classList.remove("reanimar");
+      void carta.offsetWidth;
+      carta.classList.add("reanimar");
+
+      if (coloresDisponibles.length > 0) {
+        const index = Math.floor(Math.random() * coloresDisponibles.length);
+        const color = coloresDisponibles.splice(index, 1)[0];
+
+        document.body.style.backgroundColor = fondo[color];
+        document.getElementById("colorTexto").innerText = color;
+        document.getElementById("mensaje").innerText = mensajes[color];
+
+        corazonActual = corazonesColor[color];
+
+      } else {
+        document.body.style.backgroundColor = "#FFC0CB";
+        document.getElementById("colorTexto").innerText = "💖 Felices cinco meses 💖";
+        document.getElementById("mensaje").innerText =
+          "Felices cinco meses, amor. Gracias por cada momento compartido, por quedarte y por elegirnos. " +
+          "Esta carta no termina aquí, porque lo que siento por ti sigue creciendo. " +
+          "Quiero seguir escribiendo nuestra historia contigo, con amor y paciencia.";
+
+        corazonActual = "💞";
+        document.getElementById("boton").disabled = true;
+        document.getElementById("boton").innerText = "💞";
+      }
+    }
+
+    // 💕 corazones infinitos
+    setInterval(() => {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.innerText = corazonActual;
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.fontSize = (Math.random() * 24 + 14) + "px";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 6000);
+    }, 600);
+  </script>
+
+</body>
+</html>
+
+
+
+</html>
